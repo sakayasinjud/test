@@ -41,6 +41,7 @@ body {
     border-bottom: 1px solid #ddd;
     background: white;
 
+    flex-wrap: wrap; /* เพิ่ม */
 }
 
 .logo {
@@ -61,7 +62,7 @@ body {
 
 
 /* ========================= */
-/* 👤 USER BOX (เพิ่มใหม่) */
+/* USER BOX */
 /* ========================= */
 
 .user-box {
@@ -71,8 +72,6 @@ body {
     gap: 10px;
 
 }
-
-/* LOGIN */
 
 .login-btn {
 
@@ -91,28 +90,7 @@ body {
     color: black;
     font-size: 14px;
 
-    transition: 0.2s;
-
 }
-
-.login-btn:hover {
-
-    background: #e5e7eb;
-
-}
-
-
-/* USER NAME */
-
-.user-name {
-
-    font-weight: bold;
-    color: #111827;
-
-}
-
-
-/* LOGOUT */
 
 .logout-btn {
 
@@ -134,15 +112,6 @@ body {
 
 }
 
-.logout-btn:hover {
-
-    background: #dc2626;
-
-}
-
-
-/* CART */
-
 .navbar .cart-btn {
 
     font-size: 20px;
@@ -155,14 +124,6 @@ body {
 
     text-decoration: none;
 
-    transition: 0.2s;
-
-}
-
-.navbar .cart-btn:hover {
-
-    background: #e5e7eb;
-
 }
 
 
@@ -173,7 +134,6 @@ body {
 .menu {
 
     display: flex;
-    flex-wrap: wrap;
 
     gap: 20px;
 
@@ -182,6 +142,9 @@ body {
     background: #f5f5f5;
 
     border-bottom: 1px solid #ddd;
+
+    overflow-x: auto; /* เพิ่ม */
+    white-space: nowrap; /* เพิ่ม */
 
 }
 
@@ -192,6 +155,8 @@ body {
     color: black;
 
     font-size: 14px;
+
+    display: inline-block; /* เพิ่ม */
 
 }
 
@@ -244,10 +209,6 @@ body {
 
     cursor: pointer;
 
-}
-
-.sidebar button:hover {
-    background: darkorange;
 }
 
 
@@ -319,8 +280,6 @@ body {
 
     font-size: 18px;
 
-    margin-bottom: 10px;
-
 }
 
 .card button {
@@ -341,12 +300,6 @@ body {
 
 }
 
-.card button:hover {
-
-    background: darkorange;
-
-}
-
 
 /* ===================== */
 /* PRODUCT PAGE */
@@ -362,18 +315,21 @@ body {
 
     background: white;
 
+    flex-wrap: wrap; /* เพิ่ม */
+
 }
 
 .product-images {
 
     flex: 1;
+    min-width: 280px; /* เพิ่ม */
 
 }
 
 .main-image {
 
     width: 100%;
-    height: 400px;
+    max-height: 400px;
 
     object-fit: contain;
 
@@ -391,6 +347,8 @@ body {
 
     margin-top: 15px;
 
+    flex-wrap: wrap; /* เพิ่ม */
+
 }
 
 .thumbnail-row img {
@@ -398,113 +356,20 @@ body {
     width: 70px;
     height: 70px;
 
-    object-fit: cover;
-
-    cursor: pointer;
-
-    border: 1px solid #ddd;
-
-    border-radius: 6px;
-
-}
-
-.thumbnail-row img:hover {
-
-    border: 2px solid orange;
+    object-fit: contain;
 
 }
 
 .product-info {
 
     flex: 1;
-
-}
-
-.product-title {
-
-    font-size: 24px;
-
-}
-
-.product-info .price {
-
-    font-size: 26px;
-
-}
-
-.old {
-
-    text-decoration: line-through;
-
-    color: gray;
-
-    margin-left: 10px;
-
-}
-
-.qty-box {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin: 20px 0;
-
-}
-
-.qty-box button {
-
-    width: 40px;
-    height: 40px;
-
-}
-
-.qty-box input {
-
-    width: 60px;
-
-    text-align: center;
-
-}
-
-
-/* ปุ่มสินค้า */
-
-.cart-btn {
-
-    width: 100%;
-
-    padding: 12px;
-
-    margin-bottom: 10px;
-
-    background: white;
-
-    border: 2px solid orange;
-
-    color: orange;
-
-    font-weight: bold;
-
-}
-
-.buy-btn {
-
-    width: 100%;
-
-    padding: 12px;
-
-    background: orange;
-
-    color: white;
-
-    font-weight: bold;
+    min-width: 280px; /* เพิ่ม */
 
 }
 
 
 /* ===================== */
-/* Responsive */
+/* TABLET */
 /* ===================== */
 
 @media (max-width: 900px) {
@@ -519,22 +384,65 @@ body {
 
         flex-direction: column;
 
+        padding: 20px;
+
     }
 
 }
 
-@media (max-width: 600px) {
 
-    #products {
+/* ===================== */
+/* MOBILE (สำคัญสุด) */
+/* ===================== */
 
-        grid-template-columns: repeat(1, 1fr);
+@media (max-width: 768px) {
 
-    }
+/* ซ่อน sidebar */
 
-    .search {
+.sidebar {
 
-        width: 100%;
+display:none;
 
-    }
+}
+
+/* layout แนวตั้ง */
+
+.main {
+
+flex-direction: column;
+
+}
+
+/* product เต็มจอ */
+
+#products {
+
+grid-template-columns: 1fr;
+
+padding:15px;
+
+}
+
+/* search เต็มจอ */
+
+.search {
+
+width:100%;
+
+}
+
+/* navbar จัดใหม่ */
+
+.navbar {
+
+gap:10px;
+
+}
+
+.product-img {
+
+height:160px;
+
+}
 
 }
