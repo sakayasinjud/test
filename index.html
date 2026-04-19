@@ -4,11 +4,14 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
 <title>Computer Shop</title>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="style.css">
 
 </head>
 
@@ -25,7 +28,9 @@ From Gadgets to Enterprise - ร้านขายคอมครบวงจร
 
 <div class="navbar">
 
-<h2 class="logo">💻 COMSHOP</h2>
+<h2 class="logo">
+💻 COMSHOP
+</h2>
 
 <input 
 class="search" 
@@ -34,7 +39,8 @@ placeholder="ค้นหาสินค้า..."
 onkeyup="searchProduct(this.value)"
 >
 
-<div id="userBox" class="user-box">
+<div id="userBox"
+class="user-box">
 
 <a href="login.html"
 id="loginLink"
@@ -47,7 +53,6 @@ class="login-btn">
 
 <span id="userName"
 class="user-name">
-
 </span>
 
 <button 
@@ -71,7 +76,7 @@ class="cart-btn">
 </div>
 
 
-<!-- 🔽 MENU (เมนูเดิมของคุณ) -->
+<!-- 🔽 MENU -->
 
 <div class="menu">
 
@@ -142,6 +147,8 @@ SALES
 
 <div class="main">
 
+<!-- 🔹 SIDEBAR -->
+
 <div class="sidebar">
 
 <h3>กรอง</h3>
@@ -193,7 +200,6 @@ M.2
 <p><b>ยี่ห้อ</b></p>
 
 <div id="brandBox">
-
 </div>
 
 <hr>
@@ -207,13 +213,19 @@ M.2
 </div>
 
 
+<!-- 🔹 PRODUCTS -->
+
 <div id="products">
 
-</div>
+<!-- สินค้าจะถูกโหลดจาก script.js -->
 
 </div>
 
+</div>
 
+
+
+<!-- SCRIPT -->
 
 <script src="script.js"></script>
 
@@ -228,7 +240,6 @@ localStorage.getItem("isLogin");
 
 let username =
 localStorage.getItem("loginUser");
-
 
 if(isLogin === "true"){
 
